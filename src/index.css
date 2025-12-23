@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Samtop Gadgets - Dark Green & Gold Theme */
+    --background: 160 30% 4%;
+    --foreground: 45 80% 95%;
+
+    --card: 160 25% 8%;
+    --card-foreground: 45 80% 95%;
+
+    --popover: 160 25% 6%;
+    --popover-foreground: 45 80% 95%;
+
+    --primary: 155 60% 40%;
+    --primary-foreground: 160 30% 4%;
+
+    --secondary: 45 80% 50%;
+    --secondary-foreground: 160 30% 4%;
+
+    --muted: 160 20% 15%;
+    --muted-foreground: 160 15% 60%;
+
+    --accent: 45 85% 55%;
+    --accent-foreground: 160 30% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 20% 18%;
+    --input: 160 20% 15%;
+    --ring: 155 60% 40%;
+
+    --radius: 0.75rem;
+
+    /* Custom Samtop Colors */
+    --samtop-green: 155 65% 35%;
+    --samtop-green-light: 155 60% 50%;
+    --samtop-green-dark: 155 70% 20%;
+    --samtop-gold: 45 90% 50%;
+    --samtop-gold-light: 45 85% 65%;
+    --samtop-gold-dark: 40 85% 40%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(155 65% 35%) 0%, hsl(155 60% 50%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 90% 50%) 0%, hsl(40 85% 40%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(160 30% 4%) 0%, hsl(160 25% 8%) 50%, hsl(160 20% 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(160 25% 10%) 0%, hsl(160 25% 6%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(155 65% 35% / 0.3) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-glow-green: 0 0 40px hsl(155 65% 35% / 0.4);
+    --shadow-glow-gold: 0 0 40px hsl(45 90% 50% / 0.3);
+    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+    --shadow-elevated: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
+
+    --sidebar-background: 160 25% 6%;
+    --sidebar-foreground: 45 80% 95%;
+    --sidebar-primary: 155 60% 40%;
+    --sidebar-primary-foreground: 160 30% 4%;
+    --sidebar-accent: 160 20% 15%;
+    --sidebar-accent-foreground: 45 80% 95%;
+    --sidebar-border: 160 20% 18%;
+    --sidebar-ring: 155 60% 40%;
+  }
+
+  .dark {
+    --background: 160 30% 4%;
+    --foreground: 45 80% 95%;
+    --card: 160 25% 8%;
+    --card-foreground: 45 80% 95%;
+    --popover: 160 25% 6%;
+    --popover-foreground: 45 80% 95%;
+    --primary: 155 60% 40%;
+    --primary-foreground: 160 30% 4%;
+    --secondary: 45 80% 50%;
+    --secondary-foreground: 160 30% 4%;
+    --muted: 160 20% 15%;
+    --muted-foreground: 160 15% 60%;
+    --accent: 45 85% 55%;
+    --accent-foreground: 160 30% 4%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 160 20% 18%;
+    --input: 160 20% 15%;
+    --ring: 155 60% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .glow-green {
+    box-shadow: var(--shadow-glow-green);
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-glow-gold);
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .border-glow {
+    @apply relative;
+  }
+
+  .border-glow::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300;
+    background: var(--gradient-primary);
+    padding: 2px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .border-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  .samtop-button {
+    @apply relative overflow-hidden font-orbitron font-semibold uppercase tracking-wider;
+    @apply px-8 py-4 rounded-lg transition-all duration-300;
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .samtop-button::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: var(--gradient-gold);
+  }
+
+  .samtop-button:hover::before {
+    @apply opacity-100;
+  }
+
+  .samtop-button:hover {
+    @apply scale-105;
+    box-shadow: var(--shadow-glow-gold);
+  }
+
+  .samtop-button-outline {
+    @apply relative font-orbitron font-semibold uppercase tracking-wider;
+    @apply px-8 py-4 rounded-lg transition-all duration-300;
+    @apply border-2 border-primary text-primary bg-transparent;
+  }
+
+  .samtop-button-outline:hover {
+    @apply bg-primary text-primary-foreground scale-105;
+    box-shadow: var(--shadow-glow-green);
+  }
+
+  .product-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: var(--gradient-card);
+    @apply border border-border/30 transition-all duration-500;
+  }
+
+  .product-card:hover {
+    @apply border-primary/50;
+    box-shadow: var(--shadow-glow-green);
+    transform: translateY(-5px) scale(1.02);
+  }
+
+  .section-title {
+    @apply font-orbitron text-4xl md:text-5xl font-bold;
+    @apply text-gradient-primary mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-lg max-w-2xl mx-auto;
+  }
+}
+
+@layer utilities {
+  .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 20s linear infinite;
+  }
+
+  .animate-gradient {
+    animation: gradient-shift 8s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsl(155 65% 35% / 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px hsl(155 65% 35% / 0.6), 0 0 60px hsl(45 90% 50% / 0.2);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slide-up {
+  from { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { 
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(160 30% 4%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(155 60% 40%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(45 90% 50%);
+}
+
+/* Page Loader */
+.loader-overlay {
+  @apply fixed inset-0 z-[9999] flex items-center justify-center;
+  background: hsl(160 30% 4%);
+}
+
+.loader-logo {
+  animation: loader-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loader-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px hsl(155 65% 35% / 0.5));
+  }
+  50% { 
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 40px hsl(45 90% 50% / 0.8));
+  }
+}
+
+/* 3D Canvas Container */
+.canvas-container {
+  @apply w-full h-full;
+}
+
+.canvas-container canvas {
+  @apply w-full h-full;
+}
